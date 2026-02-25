@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('stage1 -- clone the project') {
+            steps {
+                echo 'Cloning the project'
+                git branch: 'main', url: 'https://github.com/lighitha/mvn-demo.git'
+                sh 'ls'
+            }
+        }
+        stage('stage2 -- build the project') {
+            steps {
+                echo 'Building the maven Project'
+                sh 'mvn install'
+                
+            }
+        }
+        stage('stage3 -- test the project') {
+            steps {
+                echo 'Test the Project'
+            }
+        }
+    }
+}
